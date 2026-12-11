@@ -5,11 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12.16,<3.13"
 dependencies = [
-    "certifi>=2026.10.19",
-    "Django~=4.2.0",
+    "django~=5.2.0",
     "python-dotenv~=1.0.0",
     "requests~=2.32.0",
-    "urllib3~=1.26.0"  # for downsteam compatibility
 ]
 
 [dependency-groups]
@@ -23,3 +21,25 @@ prod = [
 
 [tool.uv]
 exclude-newer = "2 days"
+required-version = ">=0.13.4"   # Addresses Critical CVE-2026-119327. <https://github.com/advisories/GHSA-hq85-5cpj-mr62>
+
+constraint-dependencies = [
+    "anyio>=4.14.2",            # Addresses Critical CVE-2026-63374. <https://github.com/advisories/GHSA-82r6-8w77-94w6>
+    "certifi>=2026.10.19",      # Addresses Critical CVE-2026-144304. <https://github.com/advisories/GHSA-6q48-6c7w-9gw2>
+    # Earlier Django fixes covered by the same minimum:
+    # CVE-2023-31047 <https://github.com/advisories/GHSA-r3xc-prgr-mg9p>
+    # CVE-2024-42005 <https://github.com/advisories/GHSA-pv4p-cwwg-4rph>
+    # CVE-2024-53908 <https://github.com/advisories/GHSA-m9g8-fxxm-xg86>
+    # CVE-2025-59681 <https://osv.dev/vulnerability/PYSEC-2025-106>
+    # CVE-2025-64459 <https://github.com/advisories/GHSA-frmv-pr5f-9mcr>
+    # CVE-2026-4277 <https://www.cve.org/CVERecord?id=CVE-2026-4277>
+    "django>=5.2.20",           # Addresses Critical CVE-2026-132092 on Django 5.2.x. <https://www.cve.org/CVERecord?id=CVE-2026-132092>
+    "pymysql>=1.1.1",           # Addresses Critical CVE-2024-36039. <https://github.com/advisories/GHSA-v9hf-5j83-6xpp>
+    "sqlparse>=0.6.0",          # Addresses Critical CVE-2026-59894. <https://security.snyk.io/vuln/SNYK-PYTHON-SQLPARSE-18905644>
+    "urllib3~=1.26.0",          # Downstream compatibility. Addresses Critical CVE-2018-20060. <https://github.com/advisories/GHSA-www2-v7xj-xrc6>
+
+    "greenlet==3.2.5",          # System compatibility
+    "mysqlclient>=2.1,<2.2",    # System compatibility
+    "rq>=1.16,<1.17",           # System compatibility
+    "redis>=4.5,<4.6",          # System compatibility
+]
