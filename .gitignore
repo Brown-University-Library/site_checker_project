@@ -4,6 +4,4 @@ __pycache__
 .svn
 .venv
 *.pyc
-*/migrations/*.py
-!site_checker_app/migrations/0002_align_checksite_fields_django52.py
 env
