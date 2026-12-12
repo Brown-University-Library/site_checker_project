@@ -76,7 +76,8 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
-template_dirs = json.loads(os.environ['SITECHKR__TEMPLATES_JSON'])
+template_dirs: list[str] = json.loads(os.environ['SITECHKR__TEMPLATES_JSON'])
+template_dirs.append(os.path.join(BASE_DIR, 'site_checker_app'))
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
