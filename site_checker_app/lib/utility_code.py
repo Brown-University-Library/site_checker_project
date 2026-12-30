@@ -130,7 +130,7 @@ def grabSitesToCheck(submitted_current_date):
     """
     try:
         log.debug('- in uc.grabSitesToCheck(); grabbing sites to check')
-        query_set = CheckSite.objects.filter(next_check_time__lte=submitted_current_date)
+        query_set = CheckSite.objects.filter(active=True, next_check_time__lte=submitted_current_date)
         log.debug('- in uc.grabSitesToCheck(); number of records grabbed: %s' % (query_set.count(),))
         return {'query_set': query_set}
     except Exception:

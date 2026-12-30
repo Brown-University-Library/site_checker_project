@@ -140,7 +140,7 @@ class UtilityCodeTests(TestCase):
 
     def test_grabSitesToCheck_noRetrieval(self):
         ## make site that should *not* be retrieved
-        s = CheckSite()
+        s = CheckSite(active=True)
         # irrelevant for test...
         s.name = "abc123_test-page.title"
         s.url = settings_app.TEST_SITE_URL_GOOD_HTML
@@ -173,7 +173,7 @@ class UtilityCodeTests(TestCase):
 
     def test_grabSitesToCheck_retrieval(self):
         ## make site that should *not* be retrieved
-        s = CheckSite()
+        s = CheckSite(active=True)
         # irrelevant for test...
         s.name = "abc123_test-page.title"
         s.url = settings_app.TEST_SITE_URL_GOOD_HTML
