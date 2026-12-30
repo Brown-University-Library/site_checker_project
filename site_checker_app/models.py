@@ -19,6 +19,7 @@ class CheckSite(models.Model):
         ('month', 'Month'),
     )
     name = models.CharField(max_length=50, help_text="""(i.e. 'Josiah home-page' or 'patron_api')""", null=True, blank=True)
+    active = models.BooleanField(default=False, help_text='Enable scheduled checks and public status display.')
     url = models.URLField(max_length=200, null=True, blank=True)
     response_expected = models.PositiveIntegerField(
         editable=False, help_text="""for if you want to test the response code, like '200' ('OK')""", null=True, blank=True

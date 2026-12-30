@@ -19,6 +19,7 @@ class CheckSiteAdmin(admin.ModelAdmin):
     save_on_top = True
     list_display = [
         'name',
+        'active',
         'partial_url',
         'partial_text',
         'recent_checked_result',
@@ -27,6 +28,7 @@ class CheckSiteAdmin(admin.ModelAdmin):
         'next_check_time',
     ]
     ordering = ['name']
+    list_filter = ['active']
     search_fields = ['name', 'url', 'email_addresses']
     readonly_fields = (
         'calculated_seconds',
@@ -43,6 +45,7 @@ class CheckSiteAdmin(admin.ModelAdmin):
                 'classes': ('wide',),
                 'fields': (
                     'name',
+                    'active',
                     'url',
                     'text_expected',
                     'check_frequency_number',

@@ -9,6 +9,7 @@ The admin-view allows you to set up:
 - a check-frequency
 - email-addresses that should be notified
 - optional additional email text
+- an active checkbox (new checks stay inactive and off the public status page until enabled; existing checks remain active when upgrading)
 
 A separate cron-triggered script determines what sites need to be checked, and checks them.
 

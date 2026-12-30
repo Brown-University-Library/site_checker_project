@@ -20,14 +20,14 @@ log = logging.getLogger(__name__)
 
 def show_status(request):
     """Displays public status page."""
-    site_data = CheckSite.objects.all().order_by('name')
+    site_data = CheckSite.objects.filter(active=True).order_by('name')
     context = {'object_list': site_data}
     return render(request, 'site_checker_app_templates/checksite_list.html', context)
 
 
 def show_status_old(request):
     """Displays public status page."""
-    site_data = CheckSite.objects.all().order_by('name')
+    site_data = CheckSite.objects.filter(active=True).order_by('name')
     context = {'object_list': site_data}
     return render(request, 'site_checker_app_templates/checksite_list_old.html', context)
 
